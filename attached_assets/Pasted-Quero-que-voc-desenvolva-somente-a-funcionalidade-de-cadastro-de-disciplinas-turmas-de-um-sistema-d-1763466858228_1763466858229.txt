@@ -1,0 +1,127 @@
+Quero que você desenvolva somente a funcionalidade de cadastro de disciplinas/turmas de um sistema de gestão escolar, conforme o cenário fornecido. Este sistema será utilizado apenas como demonstração para um trabalho de faculdade, então precisa ser simples, funcional e visualmente organizado.
+
+🎯 Objetivo da funcionalidade
+
+Criar telas e fluxo para cadastrar disciplinas seguindo a jornada do usuário utilizada no trabalho:
+
+Usuário:
+
+André dos Campos — Administrador de sistemas educacionais
+
+Jornada de uso:
+
+André faz login como administrador.
+
+Ele entra no menu “Criar Nova Disciplina”.
+
+O sistema abre uma tela de cadastro.
+
+Ele deve preencher:
+
+Curso (lista)
+
+Disciplina (lista)
+
+Dia da semana
+
+Horário
+
+Sala
+
+Número máximo de alunos
+
+Ele clica no botão “Confirmar Disciplina”
+
+A disciplina é salva e limpa o formulário para o próximo cadastro.
+
+✔️ Requisitos para o sistema
+
+Crie:
+
+1. Uma tela simples de login
+
+Campos: usuário e senha
+
+Botão: “Entrar”
+
+Não precisa autenticação real, apenas validar qualquer texto e seguir para próxima tela
+
+2. Tela inicial com menu
+
+Um botão ou item escrito “Criar Nova Disciplina”
+
+Ao clicar, abre o formulário de cadastro
+
+3. Tela de cadastro de disciplinas
+
+Formulário contendo:
+
+Curso: select com exemplos (Sistemas de Informação, Direito, Administração)
+
+Disciplina: select com exemplos (Programação Web, Cálculo I, Direito Civil)
+
+Dia da semana: select (Segunda a Sexta)
+
+Horário: input ou select (ex.: 08:00, 10:00, 14:00)
+
+Sala: input texto ou número
+
+Número máximo de alunos: campo numérico
+
+Botão “Confirmar Disciplina”
+
+4. Lógica do sistema
+
+Ao clicar em Confirmar:
+
+Validar campos obrigatórios
+
+Salvar em um array local (JavaScript)
+
+Exibir mensagem “Disciplina cadastrada com sucesso”
+
+Limpar formulário
+
+Criar uma seção simples ou modal exibindo todas as disciplinas já cadastradas (lista)
+
+🎨 Mockup
+
+O sistema precisa automaticamente gerar:
+
+A estrutura de interface completa (HTML/CSS)
+
+Um layout organizado, limpo e fácil de entender
+
+Cores suaves
+
+Layout responsivo simples
+
+O mockup deve representar:
+
+Tela de login
+
+Tela inicial
+
+Tela de cadastro de disciplinas
+
+Pode ser tudo feito em HTML + CSS + JavaScript puro.
+
+📄 Resultado esperado
+
+Retorne:
+
+Todo o código do projeto (HTML + CSS + JS)
+
+A estrutura de pastas (se houver)
+
+As telas funcionais
+
+Um pequeno texto explicando onde devo clicar para testar
+
+Layout pronto para imprimir em PDF para anexar no trabalho
+
+Não inclua backend real.
+Não use frameworks complexos.
+Não peça mais detalhes — apenas gere tudo automaticamente.
+
+Quero um sistema simples, funcional e visualmente limpo, seguindo exatamente o fluxo descrito e pronto para executar no Replit.
