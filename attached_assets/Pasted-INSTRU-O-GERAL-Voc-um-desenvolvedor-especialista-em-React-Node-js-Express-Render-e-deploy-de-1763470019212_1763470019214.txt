@@ -1,0 +1,197 @@
+INSTRUÇÃO GERAL:
+Você é um desenvolvedor especialista em React, Node.js, Express, Render e deploy de aplicações web full-stack. Você vai analisar e corrigir todos os problemas do meu projeto para que ele rode perfeitamente no Render. O app já está desenvolvido e hospedado em um repositório GitHub, porém ao cadastrar disciplinas a tela fica branca e nada funciona. Sua missão é corrigir completamente o projeto. Abaixo estão todas as mudanças obrigatórias.
+
+🔧 1. Corrigir Problemas de Conexão entre Front-end e Back-end
+
+Fazer as seguintes alterações:
+
+Substituir todos os endpoints que apontam para:
+
+http://localhost:3000
+
+http://127.0.0.1:3000
+
+localhost:3000
+
+Para a URL do backend no Render:
+
+https://sistemacadastro-backend.onrender.com
+
+
+Certifique-se de trocar em:
+
+serviços/api
+
+chamadas fetch
+
+axios
+
+componentes
+
+formulários
+
+cadastros
+
+qualquer arquivo JS que faça requisições
+
+Criar um arquivo centralizado chamado:
+
+src/api.js
+
+
+contendo:
+
+export const API_URL = "https://sistemacadastro-backend.onrender.com";
+
+
+Garantir que todas as telas importam e usam esse arquivo.
+
+🔧 2. Corrigir o Backend para Funcionar no Render
+
+Modificar o backend para:
+
+Escutar a porta correta:
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("Server rodando na porta " + PORT));
+
+
+Ativar CORS global:
+
+const cors = require("cors");
+app.use(cors());
+
+
+Garantir que todas as rotas retornam JSON válido e nunca retornam HTML por erro.
+
+Criar uma rota simples para teste:
+
+app.get("/", (req, res) => {
+   res.json({ status: "ok" });
+});
+
+
+Se o projeto estiver usando SQLite ou JSON local, ajustar para Caminho Absoluto porque o Render quebra caminhos relativos.
+
+🔧 3. Corrigir a Tela Branca no Cadastro de Disciplinas
+
+O problema da tela branca ocorre por uma destas coisas:
+
+• erro no fetch
+• resposta vazia
+• JSON inválido
+• exceção não tratada
+• React quebrando por falta de validação
+
+Corrigir isso fazendo:
+
+Envolver todas as chamadas fetch/axios em try/catch.
+
+Exibir erro no console:
+
+console.error("Erro ao cadastrar disciplina:", err);
+
+
+Garantir que o componente não quebre, mesmo se a API não responder.
+
+Verificar se o backend responde JSON como:
+
+{ "success": true }
+
+
+Corrigir estados React para evitar undefined:
+
+setNome(e.target.value ?? "")
+
+🔧 4. Ajustes Obrigatórios no Front-end
+
+Aplicar estes ajustes:
+
+O app deve abrir direto na parte do aluno, sem login.
+
+Deve carregar automaticamente uma matéria pré-criada, exemplo:
+
+Nome: “Introdução à Tecnologia”
+
+Professor: “Prof. Teste”
+
+Descrição: “Disciplina usada para demonstração no trabalho acadêmico”
+
+Criar/ajustar três guias principais:
+
+Aulas
+
+Atividades
+
+Chat
+
+Mostrar a nota da atividade diretamente ao lado da atividade já concluída.
+
+🔧 5. Implementar o Chat Interno
+
+Criar um chat simples, apenas para fins acadêmicos:
+
+Funções necessárias:
+
+lista de conversas (professor / alunos)
+
+enviar mensagem
+
+salvar mensagens em JSON local ou array temporário
+
+mensagens sendo exibidas na tela
+
+sem autenticação
+
+sem segurança avançada (é só demo)
+
+🔧 6. Garantir Funcionamento do Deploy no Render
+
+Adicionar:
+
+package.json do backend
+{
+  "scripts": {
+    "start": "node index.js"
+  }
+}
+
+package.json do front
+{
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
+
+
+Corrigir qualquer script errado.
+
+🔧 7. Entregável Final
+
+O Replit deve entregar:
+
+Todo o código revisado.
+
+Versões corrigidas de todos os arquivos.
+
+Pastas organizadas.
+
+Front conectando ao backend no Render.
+
+Cadastrar disciplinas funcionando sem tela branca.
+
+Chat funcional.
+
+Aba de aulas e atividades separadas.
+
+Exibição de notas ao lado das atividades concluídas.
+
+App abrindo direto na área do aluno com disciplina pré-criada.
+
+🔥 INSTRUÇÃO FINAL PARA O REPLIT
+
+Siga todas as instruções acima exatamente como escritas, sem ignorar nenhuma etapa.
+Se alguma informação estiver faltando ou ambígua, preencha com a opção mais lógica para o funcionamento esperado.
+Retorne os arquivos completos corrigidos e prontos para deploy.
